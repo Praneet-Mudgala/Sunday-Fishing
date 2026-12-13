@@ -18,6 +18,9 @@ var bite_waiting = false
 var inventory = []
 var storage_capacity = 5
 var money = 0
+var near_dock = false
+var dock: Node2D
+var sell_prompt: Label
 
 var fish_data = {
 	"Common": ["Ruby-fin", "Sapphire-fin", "Emerald-fin"],
@@ -36,6 +39,12 @@ func _ready():
 	camera.limit_bottom = 360
 	
 	setup_fish_textures()
+	
+	dock = get_tree().current_scene.get_node("Dock")
+	
+	sell_prompt = get_tree().current_scene.get_node("UI/SellPrompt")
+	sell_prompt.visible = false
+	
 
 
 func _physics_process(_delta):
@@ -50,11 +59,16 @@ func _physics_process(_delta):
 	
 	if direction != 0:
 		boat_sprite.flip_h = direction < 0
+	
+	check_dock_distance()
 
 
 func _input(event):
 	if event.is_action_pressed("fish") and not is_fishing:
 		start_fishing()
+	
+	if event.is_action_pressed("interact") and near_dock:
+		sell_fish()
 
 
 
@@ -202,3 +216,13 @@ func update_fish_display():
 		)
 		
 		fish_sprite.scale = Vector2(0.5, 0.5)
+
+
+func check_dock_distance():
+	if dock == null:
+		return
+	
+	var distance = global_position.distance_to(dock.global_position)
+	near_dock = distance < 150.0
+	
+	sell_prompt.visible = near_dock 
