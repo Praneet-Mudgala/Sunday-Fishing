@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpkc253gwmgrd" path="res://scripts/player.gd" id="1_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://dhe6sr706emno" path="res://assets/cast1.png" id="2_60mlk"]
+[ext_resource type="PackedScene" uid="uid://dtqfk5mqfjco8" path="res://scenes/fishing_minigame.tscn" id="2_i4ail"]
 [ext_resource type="Texture2D" uid="uid://cgog87g0g45gk" path="res://assets/cast2.png" id="3_i4ail"]
 [ext_resource type="Texture2D" uid="uid://bukx1ogsqfwu8" path="res://assets/cast3.png" id="4_a38lo"]
 [ext_resource type="Texture2D" uid="uid://dxawcyp44oyyk" path="res://assets/cast4.png" id="5_4ni07"]
@@ -115,6 +116,7 @@ size = Vector2(128, 58)
 
 [node name="Player" type="CharacterBody2D" unique_id=961405076]
 script = ExtResource("1_4r5pv")
+minigame_scene = ExtResource("2_i4ail")
 
 [node name="Boat" type="AnimatedSprite2D" parent="." unique_id=1832720942]
 sprite_frames = SubResource("SpriteFrames_uvgon")
