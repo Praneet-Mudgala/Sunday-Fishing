@@ -14,4 +14,4 @@
 [node name="Dock" parent="." unique_id=1391489033 instance=ExtResource("3_tefeu")]
 
 [node name="Player" parent="." unique_id=961405076 instance=ExtResource("4_o6xl0")]
-position = Vector2(316, 230)
+position = Vector2(316, 259)

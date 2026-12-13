@@ -36,11 +36,21 @@ animations = [{
 [node name="Background" type="Node2D" unique_id=1771881926]
 script = ExtResource("1_wax1t")
 
-[node name="BackgroundImage" type="Sprite2D" parent="." unique_id=269964042]
-position = Vector2(320, 180)
+[node name="Sky" type="Parallax2D" parent="." unique_id=1204350767]
+scale = Vector2(2.5, 2.5)
+scroll_scale = Vector2(0.2, 0)
+
+[node name="BackgroundImage" type="Sprite2D" parent="Sky" unique_id=269964042]
+position = Vector2(164, 67.2)
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("1_wisxt")
 
-[node name="Water" type="AnimatedSprite2D" parent="." unique_id=957921612]
+[node name="Water" type="Parallax2D" parent="." unique_id=772827683]
+scroll_scale = Vector2(0.8, 0)
+repeat_size = Vector2(640, 0)
+
+[node name="Water" type="AnimatedSprite2D" parent="Water" unique_id=957921612]
 position = Vector2(320, 270)
+scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_8wotf")
-frame_progress = 0.7115126
+frame_progress = 0.029299641
