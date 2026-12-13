@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dsr56s756fhxu"]
+
+[node name="Buoy" type="Node2D" unique_id=1171365215]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=68949693]

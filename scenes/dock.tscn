@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://xn3uers4fmmb"]
+
+[ext_resource type="Script" uid="uid://di85xe40pv10b" path="res://scripts/dock.gd" id="1_pi7v4"]
+
+[node name="Dock" type="Node2D" unique_id=1391489033]
+script = ExtResource("1_pi7v4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1274809454]

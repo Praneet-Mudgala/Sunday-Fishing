@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cwtrfpp35uy28"]
+
+[ext_resource type="PackedScene" uid="uid://dpy2xhtj1y8rh" path="res://scenes/background.tscn" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dsr56s756fhxu" path="res://scenes/buoy.tscn" id="2_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://xn3uers4fmmb" path="res://scenes/dock.tscn" id="3_tefeu"]
+[ext_resource type="PackedScene" uid="uid://8qlo7ustipth" path="res://scenes/player.tscn" id="4_o6xl0"]
+
+[node name="Main" type="Node2D" unique_id=1118517158]
+
+[node name="Background" parent="." unique_id=1771881926 instance=ExtResource("1_jyhfs")]
+
+[node name="Buoy" parent="." unique_id=1171365215 instance=ExtResource("2_tbgi4")]
+
+[node name="Dock" parent="." unique_id=1391489033 instance=ExtResource("3_tefeu")]
+
+[node name="Player" parent="." unique_id=961405076 instance=ExtResource("4_o6xl0")]
+position = Vector2(316, 230)

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dpy2xhtj1y8rh"]
+
+[ext_resource type="Script" uid="uid://2c14lejyaks1" path="res://scripts/background.gd" id="1_wax1t"]
+[ext_resource type="Texture2D" uid="uid://bo24b57tekcr6" path="res://assets/background.png" id="1_wisxt"]
+[ext_resource type="Texture2D" uid="uid://cv4tsiw58yq2f" path="res://assets/water1.png" id="2_wax1t"]
+[ext_resource type="Texture2D" uid="uid://vej47bjo24fb" path="res://assets/water2.png" id="3_1tmhi"]
+[ext_resource type="Texture2D" uid="uid://bvxmwago6bj7w" path="res://assets/water3.png" id="4_l5f8m"]
+[ext_resource type="Texture2D" uid="uid://c3mbsx2palxti" path="res://assets/water4.png" id="5_6vm3t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wotf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wax1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1tmhi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l5f8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6vm3t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l5f8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1tmhi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="Background" type="Node2D" unique_id=1771881926]
+script = ExtResource("1_wax1t")
+
+[node name="BackgroundImage" type="Sprite2D" parent="." unique_id=269964042]
+position = Vector2(320, 180)
+texture = ExtResource("1_wisxt")
+
+[node name="Water" type="AnimatedSprite2D" parent="." unique_id=957921612]
+position = Vector2(320, 270)
+sprite_frames = SubResource("SpriteFrames_8wotf")
+frame_progress = 0.7115126
