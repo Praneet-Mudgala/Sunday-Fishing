@@ -12,6 +12,14 @@ const MAX_X = 1888.0
 var is_fishing = false
 var bite_waiting = false
 
+var fish_data = {
+	"Common": ["Ruby-fin", "Sapphire-fin", "Emerald-fin"],
+	"Uncommon": ["Amythest Darter", "Morganite Salmon", "Carnelian-tail"],
+	"Rare": ["Krill", "Pufferfish"],
+	"Epic": ["Swamp Monster", "Anglerfish", "Blobfish"],
+	"Legendary": ["Blargh"]
+}
+
 func _ready():
 	$Boat.play("Idle")
 	
@@ -72,9 +80,30 @@ func start_minigame():
 
 func _on_minigame_finished(success):
 	if success:
-		print("You caught a fish!")
+		catch_fish()
 	else:
 		print("Oops! The fish got away!")
 	
 	is_fishing = false
 	boat_sprite.play("Idle")
+
+
+func catch_fish():
+	var roll = randf()
+	var rarity = ""
+	
+	if roll < 0.5:
+		rarity = "Common"
+	elif roll < 0.7:
+		rarity = "Uncommon"
+	elif roll < 0.8:
+		rarity = "Rare"
+	elif roll < 0.9:
+		rarity = "Epic"
+	elif roll < 1:
+		rarity = "Legendary"
+	
+	var fish_list = fish_data[rarity]
+	var caught_fish = fish_list.pick_random()
+	
+	print("You caught a ", rarity, " ", caught_fish, "!")
