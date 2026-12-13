@@ -3,19 +3,32 @@
 [ext_resource type="Script" uid="uid://cpkc253gwmgrd" path="res://scripts/player.gd" id="1_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://dhe6sr706emno" path="res://assets/cast1.png" id="2_60mlk"]
 [ext_resource type="PackedScene" uid="uid://dtqfk5mqfjco8" path="res://scenes/fishing_minigame.tscn" id="2_i4ail"]
+[ext_resource type="PackedScene" uid="uid://cqmpttx7cw5fi" path="res://scenes/stored_fish.tscn" id="3_487ah"]
 [ext_resource type="Texture2D" uid="uid://cgog87g0g45gk" path="res://assets/cast2.png" id="3_i4ail"]
 [ext_resource type="Texture2D" uid="uid://bukx1ogsqfwu8" path="res://assets/cast3.png" id="4_a38lo"]
+[ext_resource type="Texture2D" uid="uid://c0prikakg2brf" path="res://assets/fish2.png" id="4_md1ol"]
 [ext_resource type="Texture2D" uid="uid://dxawcyp44oyyk" path="res://assets/cast4.png" id="5_4ni07"]
+[ext_resource type="Texture2D" uid="uid://od6j7sxnibc0" path="res://assets/fish1.png" id="5_bj30b"]
+[ext_resource type="Texture2D" uid="uid://cjkli6ia0pspv" path="res://assets/fish3.png" id="6_jc3p3"]
 [ext_resource type="Texture2D" uid="uid://dj75qs2tta7g3" path="res://assets/cast5.png" id="6_l71n6"]
+[ext_resource type="Texture2D" uid="uid://bfrft0naobdc0" path="res://assets/fish4.png" id="7_hax0n"]
 [ext_resource type="Texture2D" uid="uid://eyov8fwq6mqr" path="res://assets/cast6.png" id="7_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://upc4husb6eq" path="res://assets/fish5.png" id="8_t4otl"]
 [ext_resource type="Texture2D" uid="uid://dlud767cpebjp" path="res://assets/cast7.png" id="8_ujl30"]
 [ext_resource type="Texture2D" uid="uid://b4vpgr4n3lmre" path="res://assets/cast8.png" id="9_31cv2"]
+[ext_resource type="Texture2D" uid="uid://cob4o5ifm75tv" path="res://assets/fish6.png" id="9_j2b1d"]
+[ext_resource type="Texture2D" uid="uid://cp03wt0sa7yvi" path="res://assets/fish9.png" id="10_cs1tg"]
 [ext_resource type="Texture2D" uid="uid://c5wrtfah32o" path="res://assets/fishing1.png" id="10_pf23h"]
+[ext_resource type="Texture2D" uid="uid://mlyx46d44hng" path="res://assets/fish8.png" id="11_2dvfe"]
 [ext_resource type="Texture2D" uid="uid://do4audt8uihhw" path="res://assets/fishing2.png" id="11_dt7fs"]
+[ext_resource type="Texture2D" uid="uid://5rrnvm8lc1yb" path="res://assets/fish7.png" id="12_giy8y"]
 [ext_resource type="Texture2D" uid="uid://cve53wlx272sy" path="res://assets/fishing3.png" id="12_wqfne"]
+[ext_resource type="Texture2D" uid="uid://bkhce63bh38x6" path="res://assets/fish10.png" id="13_fdfoy"]
 [ext_resource type="Texture2D" uid="uid://bv704hf2hcrgc" path="res://assets/fishing4.png" id="13_wnwbv"]
 [ext_resource type="Texture2D" uid="uid://b7immpibeq7hg" path="res://assets/fishing5.png" id="14_gl8cc"]
+[ext_resource type="Texture2D" uid="uid://jol0si7fs2rt" path="res://assets/fish11.png" id="14_hhpqf"]
 [ext_resource type="Texture2D" uid="uid://ds7yktasfybh0" path="res://assets/idle1.png" id="15_487ah"]
+[ext_resource type="Texture2D" uid="uid://di4gu07o4vbgo" path="res://assets/fish12.png" id="15_g5jhy"]
 [ext_resource type="Texture2D" uid="uid://b8dquvwhtbwxj" path="res://assets/idle2.png" id="16_md1ol"]
 [ext_resource type="Texture2D" uid="uid://8r4epvrsy745" path="res://assets/idle3.png" id="17_bj30b"]
 [ext_resource type="Texture2D" uid="uid://rfyjca8d4pig" path="res://assets/idle4.png" id="18_jc3p3"]
@@ -117,6 +130,8 @@ size = Vector2(128, 58)
 [node name="Player" type="CharacterBody2D" unique_id=961405076]
 script = ExtResource("1_4r5pv")
 minigame_scene = ExtResource("2_i4ail")
+stored_fish_scene = ExtResource("3_487ah")
+fish_textures = Array[Texture2D]([ExtResource("4_md1ol"), ExtResource("5_bj30b"), ExtResource("6_jc3p3"), ExtResource("7_hax0n"), ExtResource("8_t4otl"), ExtResource("9_j2b1d"), ExtResource("10_cs1tg"), ExtResource("11_2dvfe"), ExtResource("12_giy8y"), ExtResource("13_fdfoy"), ExtResource("14_hhpqf"), ExtResource("15_g5jhy")])
 
 [node name="Boat" type="AnimatedSprite2D" parent="." unique_id=1832720942]
 sprite_frames = SubResource("SpriteFrames_uvgon")
@@ -127,3 +142,6 @@ position = Vector2(-15, 19)
 shape = SubResource("RectangleShape2D_0n4n6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=182011045]
+
+[node name="FishDisplay" type="Node2D" parent="." unique_id=1968898658]
+position = Vector2(-30, 15)

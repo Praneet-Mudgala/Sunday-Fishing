@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cqmpttx7cw5fi"]
+
+[ext_resource type="Script" uid="uid://o06v0ln22jr3" path="res://scripts/stored_fish.gd" id="1_a8y0v"]
+
+[node name="StoredFish" type="Sprite2D" unique_id=2063954950]
+script = ExtResource("1_a8y0v")

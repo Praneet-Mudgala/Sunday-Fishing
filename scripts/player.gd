@@ -1,16 +1,23 @@
 extends CharacterBody2D
 
-const MIN_X = 32.0
-const MAX_X = 1888.0
+const MIN_X = 170.0
+const MAX_X = 1800.0
 
 @export var speed: float = 150.0
 @export var minigame_scene: PackedScene
+@export var stored_fish_scene: PackedScene
+@export var fish_textures: Array[Texture2D] = []
 
+@onready var fish_display = $FishDisplay
 @onready var boat_sprite = $Boat
 @onready var camera = $Camera2D
 
+var fish_sprite_map = {}
 var is_fishing = false
 var bite_waiting = false
+var inventory = []
+var storage_capacity = 5
+var money = 0
 
 var fish_data = {
 	"Common": ["Ruby-fin", "Sapphire-fin", "Emerald-fin"],
@@ -27,6 +34,8 @@ func _ready():
 	camera.limit_right = 1920
 	camera.limit_top = 0
 	camera.limit_bottom = 360
+	
+	setup_fish_textures()
 
 
 func _physics_process(_delta):
@@ -46,6 +55,7 @@ func _physics_process(_delta):
 func _input(event):
 	if event.is_action_pressed("fish") and not is_fishing:
 		start_fishing()
+
 
 
 func start_fishing():
@@ -89,6 +99,10 @@ func _on_minigame_finished(success):
 
 
 func catch_fish():
+	if inventory.size() >= storage_capacity:
+		print("Your storage is full!")
+		return
+	
 	var roll = randf()
 	var rarity = ""
 	
@@ -106,4 +120,85 @@ func catch_fish():
 	var fish_list = fish_data[rarity]
 	var caught_fish = fish_list.pick_random()
 	
+	inventory.append({
+		"name": caught_fish,
+		"rarity": rarity
+	})
+	
 	print("You caught a ", rarity, " ", caught_fish, "!")
+	print("Storage: ", inventory.size(), "/", storage_capacity)
+	
+	update_fish_display()
+
+
+func sell_fish():
+	if inventory.is_empty():
+		print("Go catch some fish first!")
+		return
+	
+	var total_earned = 0
+	
+	for fish in inventory:
+		match fish["rarity"]:
+			"Common":
+				total_earned += 1
+			"Uncommon":
+				total_earned += 5
+			"Rare":
+				total_earned += 10
+			"Epic":
+				total_earned += 25
+			"Legendary":
+				total_earned += 100
+	
+	money += total_earned
+	
+	inventory.clear()
+	
+	print("Sold all your fish for $", total_earned)
+	print("Total money: $", money)
+	
+	update_fish_display()
+
+
+func setup_fish_textures():
+	var fish_names = [
+		"Ruby-fin",
+		"Sapphire-fin",
+		"Emerald-fin",
+		"Amythest Darter",
+		"Morganite Salmon",
+		"Carnelian-tail",
+		"Krill",
+		"Pufferfish",
+		"Swamp Monster",
+		"Anglerfish",
+		"Blobfish",
+		"Blargh"
+	]
+	
+	for i in range(mini(fish_names.size(), fish_textures.size())):
+		fish_sprite_map[fish_names[i]] = fish_textures[i]
+
+
+func update_fish_display():
+	for child in fish_display.get_children():
+		child.queue_free()
+	
+	for i in range(inventory.size()):
+		var fish_name = inventory[i]["name"]
+		
+		if not fish_sprite_map.has(fish_name):
+			continue
+		
+		var fish_sprite = stored_fish_scene.instantiate()
+		
+		fish_sprite.texture = fish_sprite_map[fish_name]
+		fish_display.add_child(fish_sprite)
+		
+		fish_sprite.position = Vector2(
+			(i - (inventory.size() - 1) / 2.0) * 22,
+			0
+		)
+		
+		fish_sprite.scale = Vector2(0.5, 0.5)

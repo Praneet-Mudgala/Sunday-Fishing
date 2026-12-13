@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://dsr56s756fhxu"]
 
+[ext_resource type="Texture2D" uid="uid://et87xr6aadpx" path="res://assets/buoy.png" id="1_hxl6b"]
+
 [node name="Buoy" type="Node2D" unique_id=1171365215]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=68949693]
+texture = ExtResource("1_hxl6b")

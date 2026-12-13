@@ -10,8 +10,10 @@
 [node name="Background" parent="." unique_id=1771881926 instance=ExtResource("1_jyhfs")]
 
 [node name="Buoy" parent="." unique_id=1171365215 instance=ExtResource("2_tbgi4")]
+position = Vector2(1888, 240)
 
 [node name="Dock" parent="." unique_id=1391489033 instance=ExtResource("3_tefeu")]
+position = Vector2(64, 240)
 
 [node name="Player" parent="." unique_id=961405076 instance=ExtResource("4_o6xl0")]
 position = Vector2(316, 259)
