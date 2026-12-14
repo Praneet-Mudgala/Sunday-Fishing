@@ -97,7 +97,7 @@ func _draw():
 	draw_string(
 		ThemeDB.fallback_font,
 		Vector2(0, 115),
-		"REEL IN THE FISH BY HOLDING SPACE IN THE LIGHT ZONE!",
+		"REEL IN THE FISH BY HOLDING SPACE IN THE BLUE ZONE!",
 		HORIZONTAL_ALIGNMENT_CENTER,
 		640,
 		14,
