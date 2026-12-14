@@ -21,6 +21,8 @@ var money = 0
 var near_dock = false
 var dock: Node2D
 var sell_prompt: Label
+var storage_label: Label
+var money_label: Label
 
 var fish_data = {
 	"Common": ["Ruby-fin", "Sapphire-fin", "Emerald-fin"],
@@ -45,6 +47,11 @@ func _ready():
 	sell_prompt = get_tree().current_scene.get_node("UI/SellPrompt")
 	sell_prompt.visible = false
 	
+	storage_label = get_tree().current_scene.get_node("UI/StorageLabel")
+	update_storage_label()
+	
+	money_label = get_tree().current_scene.get_node("UI/MoneyDisplay/MoneyLabel")
+	update_money_label()
 
 
 func _physics_process(_delta):
@@ -143,6 +150,7 @@ func catch_fish():
 	print("Storage: ", inventory.size(), "/", storage_capacity)
 	
 	update_fish_display()
+	update_storage_label()
 
 
 func sell_fish():
@@ -173,6 +181,8 @@ func sell_fish():
 	print("Total money: $", money)
 	
 	update_fish_display()
+	update_storage_label()
+	update_money_label()
 
 
 func setup_fish_textures():
@@ -226,3 +236,12 @@ func check_dock_distance():
 	near_dock = distance < 150.0
 	
 	sell_prompt.visible = near_dock 
+
+
+func update_storage_label():
+	storage_label.text = "Fish: " + str(inventory.size()) + "/" + str(storage_capacity)
+	
+
+
+func update_money_label():
+	money_label.text = "$" + str(money)

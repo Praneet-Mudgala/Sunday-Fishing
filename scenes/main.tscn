@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dsr56s756fhxu" path="res://scenes/buoy.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://xn3uers4fmmb" path="res://scenes/dock.tscn" id="3_tefeu"]
 [ext_resource type="PackedScene" uid="uid://8qlo7ustipth" path="res://scenes/player.tscn" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://dt5hct0x33ffd" path="res://assets/coin.png" id="5_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=1118517158]
 
@@ -29,3 +30,38 @@ offset_bottom = 244.0
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 10
 text = "Press E to sell fish!"
+
+[node name="StorageLabel" type="Label" parent="UI" unique_id=1699616099]
+offset_left = 540.0
+offset_top = 15.0
+offset_right = 740.0
+offset_bottom = 45.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Fish: 0/5"
+
+[node name="MoneyDisplay" type="Control" parent="UI" unique_id=161467467]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 160.0
+offset_bottom = 55.0
+
+[node name="Coin" type="TextureRect" parent="UI/MoneyDisplay" unique_id=913436815]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 2.0
+offset_right = 34.0
+offset_bottom = 42.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_tbgi4")
+
+[node name="MoneyLabel" type="Label" parent="UI/MoneyDisplay" unique_id=135807441]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 220.0
+offset_bottom = 30.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "MONEY: "
