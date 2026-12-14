@@ -1,6 +1,8 @@
 # Sunday Fishing
 ## Made for Hack Club Terra Week 8 in Godot 4.7.2
 
+<img width="1287" height="725" alt="image" src="https://github.com/user-attachments/assets/3bddbcb0-98ed-47e2-af56-b452e0f8feb5" />
+
 Sunday fishing is a cozy fishing game where you set sail in a small lake
 to catch the rarest fish you can and make some money as the sun sets.
 When you get a bite, press space while in the blue zone to reel it in.
