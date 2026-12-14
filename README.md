@@ -1,5 +1,5 @@
 # Sunday Fishing
-## Made for Hack Club Terra Week 8 in Godot 4.7.2
+## Made for Hack Club Terra Week 8 in Godot 4.7.2 following the theme "Juice"!
 
 <img width="1287" height="725" alt="image" src="https://github.com/user-attachments/assets/3bddbcb0-98ed-47e2-af56-b452e0f8feb5" />
 
@@ -8,6 +8,7 @@ to catch the rarest fish you can and make some money as the sun sets.
 When you get a bite, press space while in the blue zone to reel it in.
 Use your money from rare catches to upgrade your boat!
 Build your fish encyclopedia!
+I built this project in Godot using GDScript, and I followed the theme "juice" by paying attention to smaller details like the collection book, the popup displaying your fish, and the fish appearing phyiscially on your boat.
 
 ## Fish Encyclopedia
 Common: Ruby-fin, Sapphire-fin, Emerald-fin
