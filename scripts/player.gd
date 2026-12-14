@@ -11,6 +11,9 @@ const MAX_X = 1800.0
 @onready var fish_display = $FishDisplay
 @onready var boat_sprite = $Boat
 @onready var camera = $Camera2D
+@onready var upgrade_shop = get_tree().current_scene.get_node("UI/UpgradeShop")
+@onready var storage_button = upgrade_shop.get_node("StorageButton")
+@onready var luck_button = upgrade_shop.get_node("LuckButton")
 
 var fish_sprite_map = {}
 var is_fishing = false
@@ -23,6 +26,10 @@ var dock: Node2D
 var sell_prompt: Label
 var storage_label: Label
 var money_label: Label
+var storage_level = 0
+var luck_level = 0
+var storage_prices = [30, 50, 70]
+var luck_prices = [50, 75, 100]
 
 var fish_data = {
 	"Common": ["Ruby-fin", "Sapphire-fin", "Emerald-fin"],
@@ -52,6 +59,12 @@ func _ready():
 	
 	money_label = get_tree().current_scene.get_node("UI/MoneyDisplay/MoneyLabel")
 	update_money_label()
+	
+	upgrade_shop.visible = false
+	
+	upgrade_shop.get_node("StorageButton").pressed.connect(buy_storage_upgrade)
+	upgrade_shop.get_node("LuckButton").pressed.connect(buy_luck_upgrade)
+	upgrade_shop.get_node("CloseButton").pressed.connect(close_upgrade_shop)
 
 
 func _physics_process(_delta):
@@ -76,6 +89,9 @@ func _input(event):
 	
 	if event.is_action_pressed("interact") and near_dock:
 		sell_fish()
+	
+	if event.is_action_pressed("shop") and near_dock:
+		upgrade_shop.visible = true
 
 
 
@@ -124,18 +140,25 @@ func catch_fish():
 		print("Your storage is full!")
 		return
 	
-	var roll = randf()
+	var luck_bonus = luck_level
+	
+	var common_chance = 50.0 - (3.0 * luck_bonus)
+	var uncommon_chance = 20.0
+	var rare_chance = 10 + (3.0 * luck_bonus)
+	var epic_chance = 4.0 + (1.5 * luck_bonus)
+	
+	var roll = randf() * 100.0
 	var rarity = ""
 	
-	if roll < 0.5:
+	if roll < common_chance:
 		rarity = "Common"
-	elif roll < 0.7:
+	elif roll < common_chance + uncommon_chance:
 		rarity = "Uncommon"
-	elif roll < 0.8:
+	elif roll < common_chance + uncommon_chance + rare_chance:
 		rarity = "Rare"
-	elif roll < 0.9:
+	elif roll < common_chance + uncommon_chance + rare_chance + epic_chance:
 		rarity = "Epic"
-	elif roll < 1:
+	else:
 		rarity = "Legendary"
 	
 	var fish_list = fish_data[rarity]
@@ -245,3 +268,61 @@ func update_storage_label():
 
 func update_money_label():
 	money_label.text = "$" + str(money)
+
+
+func buy_storage_upgrade():
+	if storage_level >= storage_prices.size():
+		print("Storage is already maxxed!")
+		return
+	
+	var price = storage_prices[storage_level]
+	
+	if money < price:
+		print("Not enough money!")
+		return
+	
+	money -= price
+	storage_level += 1
+	storage_capacity += 5
+	
+	update_money_label()
+	update_storage_label()
+	update_shop_buttons()
+	
+	print("Storage upgraded! Capacity: ", storage_capacity)
+
+
+func buy_luck_upgrade():
+	if luck_level >= luck_prices.size():
+		print("Luck is already maxxed!")
+		return
+	
+	var price = luck_prices[luck_level]
+	
+	if money < price:
+		print("Not enough money!")
+		return
+	
+	money -= price
+	luck_level += 1
+	
+	update_money_label()
+	update_shop_buttons()
+	
+	print("Luck upgraded! Level: ", luck_level)
+
+
+func close_upgrade_shop():
+	upgrade_shop.visible = false
+
+
+func update_shop_buttons():
+	if storage_level >= storage_prices.size():
+		storage_button.text = "Storage maxxed!"
+	else:
+		storage_button.text = "Bigger Storage (+5) - $" + str(storage_prices[storage_level])
+	
+	if luck_level >= luck_prices.size():
+		luck_button.text = "Luck maxxed!"
+	else:
+		luck_button.text = "Better Luck - $" + str(luck_prices[luck_level])
