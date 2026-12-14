@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://eup7cobocncb"]
+
+[ext_resource type="Script" uid="uid://hn1k45vixdm8" path="res://scripts/catch_popup.gd" id="1_pkqux"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8wotf"]
+bg_color = Color(0.32941177, 0.60784316, 0.8, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.28003561, 0.5520614, 0.7373419, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CatchPopup" type="Control" unique_id=643193068]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_pkqux")
+
+[node name="Panel" type="Panel" parent="." unique_id=1354385651]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -100.0
+offset_right = 175.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8wotf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2105472285]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CatchLabel" type="Label" parent="Panel/VBoxContainer" unique_id=1898774242]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+text = "You caught a legendary fish!"
+horizontal_alignment = 1
+
+[node name="FishTexture" type="TextureRect" parent="Panel/VBoxContainer" unique_id=1947558220]
+custom_minimum_size = Vector2(100, 140)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="ContinueLabel" type="Label" parent="Panel/VBoxContainer" unique_id=440310471]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Press space to continue"
+horizontal_alignment = 1

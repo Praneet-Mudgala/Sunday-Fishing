@@ -7,6 +7,7 @@ const MAX_X = 1800.0
 @export var minigame_scene: PackedScene
 @export var stored_fish_scene: PackedScene
 @export var fish_textures: Array[Texture2D] = []
+@export var catch_popup_scene: PackedScene
 
 @onready var fish_display = $FishDisplay
 @onready var boat_sprite = $Boat
@@ -127,7 +128,7 @@ func start_minigame():
 
 func _on_minigame_finished(success):
 	if success:
-		catch_fish()
+		await catch_fish()
 	else:
 		print("Oops! The fish got away!")
 	
@@ -174,6 +175,19 @@ func catch_fish():
 	
 	update_fish_display()
 	update_storage_label()
+	
+	var popup = catch_popup_scene.instantiate()
+	var ui = get_tree().current_scene.get_node("UI")
+	ui.add_child(popup)
+	
+	popup.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	popup.z_index = 200
+	
+	var fish_texture = fish_sprite_map[caught_fish]
+	
+	popup.show_catch(rarity, caught_fish, fish_texture)
+	
+	await popup.popup_closed
 
 
 func sell_fish():
@@ -328,7 +342,7 @@ func update_shop_buttons():
 		luck_button.text = "Better Luck - $" + str(luck_prices[luck_level])
 
 
-
+#Read me
 ## Sunday Fishing
 ### Made for Hack Club Terra Week 8 in Godot 4.7.2
 #

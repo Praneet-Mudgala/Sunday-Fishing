@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://jol0si7fs2rt" path="res://assets/fish11.png" id="14_hhpqf"]
 [ext_resource type="Texture2D" uid="uid://ds7yktasfybh0" path="res://assets/idle1.png" id="15_487ah"]
 [ext_resource type="Texture2D" uid="uid://di4gu07o4vbgo" path="res://assets/fish12.png" id="15_g5jhy"]
+[ext_resource type="PackedScene" uid="uid://eup7cobocncb" path="res://scenes/catch_popup.tscn" id="16_bj30b"]
 [ext_resource type="Texture2D" uid="uid://b8dquvwhtbwxj" path="res://assets/idle2.png" id="16_md1ol"]
 [ext_resource type="Texture2D" uid="uid://8r4epvrsy745" path="res://assets/idle3.png" id="17_bj30b"]
 [ext_resource type="Texture2D" uid="uid://rfyjca8d4pig" path="res://assets/idle4.png" id="18_jc3p3"]
@@ -132,6 +133,7 @@ script = ExtResource("1_4r5pv")
 minigame_scene = ExtResource("2_i4ail")
 stored_fish_scene = ExtResource("3_487ah")
 fish_textures = Array[Texture2D]([ExtResource("4_md1ol"), ExtResource("5_bj30b"), ExtResource("6_jc3p3"), ExtResource("7_hax0n"), ExtResource("8_t4otl"), ExtResource("9_j2b1d"), ExtResource("10_cs1tg"), ExtResource("11_2dvfe"), ExtResource("12_giy8y"), ExtResource("13_fdfoy"), ExtResource("14_hhpqf"), ExtResource("15_g5jhy")])
+catch_popup_scene = ExtResource("16_bj30b")
 
 [node name="Boat" type="AnimatedSprite2D" parent="." unique_id=1832720942]
 sprite_frames = SubResource("SpriteFrames_uvgon")
