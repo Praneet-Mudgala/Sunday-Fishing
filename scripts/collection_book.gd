@@ -51,7 +51,7 @@ func build_book():
 			picture.texture = fish_textures[fish_name]
 		
 		if not is_discovered:
-			picture.modulate = Color(0.004, 0.137, 0.226, 1.0)
+			picture.modulate = Color(0.0, 0.011, 0.026, 1.0)
 		
 		picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		entry.add_child(picture)
