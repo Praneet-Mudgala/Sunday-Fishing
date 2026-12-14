@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://ftsflgm2rju2"]
+
+[ext_resource type="Script" uid="uid://vikm1whbvrfi" path="res://scripts/collection_book.gd" id="1_hpcyc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8wotf"]
+bg_color = Color(0.40392157, 0.6313726, 0.78039217, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.3300086, 0.5515038, 0.6917891, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwggs"]
+bg_color = Color(0.25490198, 0.54901963, 0.6745098, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.21960784, 0.49019608, 0.6039216, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_es88t"]
+bg_color = Color(0.22781312, 0.50526816, 0.62310565, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.19557002, 0.4477172, 0.55337816, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1go3"]
+bg_color = Color(0.25490198, 0.54901963, 0.6745098, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.53590035, 0.7972288, 0.91706586, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="CollectionBook" type="Control" unique_id=160246282]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hpcyc")
+
+[node name="Panel" type="Panel" parent="." unique_id=143056115]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -160.0
+offset_right = 300.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8wotf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1478399267]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.5
+offset_right = 192.5
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Header" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=182983047]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 35
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer/Header" unique_id=1636906953]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "FISH ENCYCLOPEDIA"
+horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="Panel/VBoxContainer/Header" unique_id=1284330167]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "0/12 Discovered"
+
+[node name="CloseButton" type="Button" parent="Panel/VBoxContainer/Header" unique_id=1157421934]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_hwggs")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_es88t")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f1go3")
+text = "Close"
+
+[node name="FishGrid" type="GridContainer" parent="Panel/VBoxContainer" unique_id=1066736031]
+custom_minimum_size = Vector2(520, 320)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 4
+
+[connection signal="pressed" from="Panel/VBoxContainer/Header/CloseButton" to="." method="_on_close_button_pressed"]

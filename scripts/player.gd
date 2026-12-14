@@ -8,6 +8,7 @@ const MAX_X = 1800.0
 @export var stored_fish_scene: PackedScene
 @export var fish_textures: Array[Texture2D] = []
 @export var catch_popup_scene: PackedScene
+@export var collection_book_scene: PackedScene
 
 @onready var fish_display = $FishDisplay
 @onready var boat_sprite = $Boat
@@ -31,6 +32,8 @@ var storage_level = 0
 var luck_level = 0
 var storage_prices = [30, 50, 70]
 var luck_prices = [50, 75, 100]
+var discovered_fish = []
+var active_collection_book = null
 
 var fish_data = {
 	"Common": ["Ruby-fin", "Sapphire-fin", "Emerald-fin"],
@@ -93,6 +96,9 @@ func _input(event):
 	
 	if event.is_action_pressed("shop") and near_dock:
 		upgrade_shop.visible = true
+	
+	if event.is_action_pressed("book") and not event.is_echo() and not is_fishing:
+		open_collection_book()
 
 
 
@@ -169,6 +175,9 @@ func catch_fish():
 		"name": caught_fish,
 		"rarity": rarity
 	})
+	
+	if not discovered_fish.has(caught_fish):
+		discovered_fish.append(caught_fish)
 	
 	print("You caught a ", rarity, " ", caught_fish, "!")
 	print("Storage: ", inventory.size(), "/", storage_capacity)
@@ -340,6 +349,27 @@ func update_shop_buttons():
 		luck_button.text = "Luck maxxed!"
 	else:
 		luck_button.text = "Better Luck - $" + str(luck_prices[luck_level])
+
+
+func open_collection_book():
+	if is_instance_valid(active_collection_book):
+		return
+	
+	var book = collection_book_scene.instantiate()
+	var ui = get_tree().current_scene.get_node("UI")
+	ui.add_child(book)
+	
+	book.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	book.z_index = 150
+	book.visible = true
+	
+	book.setup(discovered_fish, fish_sprite_map)
+	
+	active_collection_book = book
+
+
+
+
 
 
 #Read me
