@@ -7,6 +7,7 @@ Sunday fishing is a cozy fishing game where you set sail in a small lake
 to catch the rarest fish you can and make some money as the sun sets.
 When you get a bite, press space while in the blue zone to reel it in.
 Use your money from rare catches to upgrade your boat!
+Build your fish encyclopedia!
 
 ## Fish Encyclopedia
 Common: Ruby-fin, Sapphire-fin, Emerald-fin
@@ -21,6 +22,7 @@ F - Cast your rod
 Space - Reel in fish in the minigame
 E - Sell fish at the dock
 Q - Open shop at the dock
+B - Open collection book
 
 ## Source Code
 To look at the source code:
